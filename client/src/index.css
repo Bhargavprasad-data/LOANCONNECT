@@ -1,0 +1,38 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .glassmorphism {
+    @apply bg-white/10 backdrop-blur-lg border border-white/20 shadow-xl;
+  }
+  .glassmorphism-dark {
+    @apply bg-slate-900/60 backdrop-blur-xl border border-slate-700/50 shadow-2xl;
+  }
+  .animate-marquee {
+    animation: marquee 35s linear infinite;
+  }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+html, body {
+  @apply bg-slate-50 text-slate-800 font-sans antialiased overflow-x-hidden;
+}
+
+#root {
+  @apply min-h-screen flex flex-col;
+}
+
+/* Base Inputs */
+.input-field {
+  @apply w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-fintech-light focus:border-transparent transition-all duration-300 outline-none;
+}
+.btn-primary {
+  @apply bg-fintech-primary hover:bg-fintech-light text-white font-semibold py-3 px-6 rounded-lg shadow-lg hover:shadow-fintech-light/30 transition-all duration-300 transform hover:-translate-y-1;
+}
